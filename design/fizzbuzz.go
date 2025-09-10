@@ -20,6 +20,13 @@ var _ = Service("fizzbuzz", func() {
 			Response(StatusOK)
 		})
 	})
+	Method("GetMostFrequentQuery", func() {
+		Result(GetMostFrequentQueryResponse)
+		HTTP(func() {
+			GET("/v1/stats")
+			Response(StatusOK)
+		})
+	})
 })
 
 var GetFizzBuzzRequest = Type("GetFizzBuzzRequest", func() {
@@ -41,3 +48,23 @@ var GetFizzBuzzRequest = Type("GetFizzBuzzRequest", func() {
 })
 
 var GetFizzBuzzResponse = ArrayOf(String)
+
+var GetMostFrequentQueryResponse = Type("GetMostFrequentQueryResponse", func() {
+	Attribute("int1", Int, "First integer")
+	Attribute("int2", Int, "Second integer")
+	Attribute("limit", Int, "Limit")
+	Attribute("str1", String, "First string")
+	Attribute("str2", String, "Second string")
+	Attribute("count", Int, "Number of times this query was made")
+	Required("int1", "int2", "limit", "str1", "str2", "count")
+	Example("sample", func() {
+		Value(Val{
+			"int1":  3,
+			"int2":  5,
+			"limit": 100,
+			"str1":  "Fizz",
+			"str2":  "Buzz",
+			"count": 10,
+		})
+	})
+})

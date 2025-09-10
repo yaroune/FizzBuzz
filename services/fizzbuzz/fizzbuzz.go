@@ -3,6 +3,7 @@ package fizzbuzz
 import (
 	"context"
 	"fmt"
+	"sync"
 
 	"github.com/yaroune/fizz-buzz/gen/fizzbuzz"
 )
@@ -13,6 +14,34 @@ type fizzbuzzSrvc struct {
 // NewFizzBuzz returns the fizzbuzz service implementation.
 func NewFizzBuzz() fizzbuzz.Service {
 	return &fizzbuzzSrvc{}
+}
+
+type StatsStore struct {
+	mu    sync.Mutex
+	stats map[fizzbuzz.GetFizzBuzzRequest]int
+}
+
+var statsStore = StatsStore{stats: make(map[fizzbuzz.GetFizzBuzzRequest]int)}
+
+func (s *StatsStore) Increment(params fizzbuzz.GetFizzBuzzRequest) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.stats[params]++
+}
+
+func (s *StatsStore) MostFrequentQuery() (fizzbuzz.GetFizzBuzzRequest, int) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	maxCount := 0
+	bestParams := fizzbuzz.GetFizzBuzzRequest{}
+	for p, c := range s.stats {
+		if c > maxCount {
+			maxCount = c
+			bestParams = p
+		}
+	}
+	return bestParams, maxCount
 }
 
 // GetFizzBuzz implements fizzbuzz.
@@ -29,5 +58,22 @@ func (s *fizzbuzzSrvc) GetFizzBuzz(ctx context.Context, p *fizzbuzz.GetFizzBuzzR
 			res = append(res, fmt.Sprintf("%d", i))
 		}
 	}
+	statsStore.Increment(*p)
 	return
+}
+
+// GetMostFrequentQuery implements fizzbuzz.
+func (s *fizzbuzzSrvc) GetMostFrequentQuery(ctx context.Context) (res *fizzbuzz.GetMostFrequentQueryResponse, err error) {
+	mostFrequentQuery, count := statsStore.MostFrequentQuery()
+	if count == 0 {
+		return nil, fmt.Errorf("no queries made yet")
+	}
+	return &fizzbuzz.GetMostFrequentQueryResponse{
+		Int1:  mostFrequentQuery.Int1,
+		Int2:  mostFrequentQuery.Int2,
+		Limit: mostFrequentQuery.Limit,
+		Str1:  mostFrequentQuery.Str1,
+		Str2:  mostFrequentQuery.Str2,
+		Count: count,
+	}, nil
 }
