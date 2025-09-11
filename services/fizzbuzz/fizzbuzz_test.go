@@ -69,6 +69,66 @@ func (s *Suite) Test_GetFizzBuzz() {
 		require.Equal(s.T(), v, output[i].want, "they should be equal")
 	}
 }
+func (s *Suite) Test_GetFizzBuzz_InvalidParameters() {
+	var (
+		inputs = []*fizzbuzz.GetFizzBuzzRequest{
+			{Int1: -3, Int2: 5, Limit: 30, Str1: "Fizz", Str2: "Buzz"},
+			{Int1: 3, Int2: -5, Limit: 30, Str1: "Fizz", Str2: "Buzz"},
+			{Int1: 3, Int2: 5, Limit: -30, Str1: "Fizz", Str2: "Buzz"},
+			{Int1: 0, Int2: 5, Limit: 30, Str1: "Fizz", Str2: "Buzz"},
+			{Int1: 3, Int2: 0, Limit: 30, Str1: "Fizz", Str2: "Buzz"},
+			{Int1: 3, Int2: 5, Limit: 0, Str1: "	Fizz", Str2: "Buzz"},
+			{Int1: 3, Int2: 5, Limit: MaxLimit + 1, Str1: "Fizz", Str2: "Buzz"},
+		}
+	)
+	for _, input := range inputs {
+		_, err := s.testService.GetFizzBuzz(context.Background(), input)
+		require.Error(s.T(), err)
+		require.IsType(s.T(), &fizzbuzz.TextMessage{}, err)
+		errMsg := err.(*fizzbuzz.TextMessage)
+		require.Equal(s.T(), 400, errMsg.Status)
+		require.Equal(s.T(), "badrequest", errMsg.Exception)
+	}
+}
+
+func (s *Suite) Test_GetMostFrequentQuery() {
+	statsStore = StatsStore{stats: make(map[fizzbuzz.GetFizzBuzzRequest]int)}
+	var (
+		inputs = []*fizzbuzz.GetFizzBuzzRequest{
+			{Int1: 3, Int2: 5, Limit: 30, Str1: "Fizz", Str2: "Buzz"},
+			{Int1: 3, Int2: 5, Limit: 30, Str1: "Fizz", Str2: "Buzz"},
+			{Int1: 2, Int2: 4, Limit: 20, Str1: "Foo", Str2: "Bar"},
+			{Int1: 3, Int2: 5, Limit: 30, Str1: "Fizz", Str2: "Buzz"},
+			{Int1: 2, Int2: 4, Limit: 20, Str1: "Foo", Str2: "Bar"},
+			{Int1: 6, Int2: 9, Limit: 60, Str1: "Baz", Str2: "Qux"},
+		}
+	)
+	// Make the queries
+	for _, input := range inputs {
+		_, err := s.testService.GetFizzBuzz(context.Background(), input)
+		require.NoError(s.T(), err)
+	}
+	// Get the most frequent query
+	res, err := s.testService.GetMostFrequentQuery(context.Background())
+	require.NoError(s.T(), err)
+	require.Equal(s.T(), 3, res.Count)
+	require.Equal(s.T(), 3, res.Int1)
+	require.Equal(s.T(), 5, res.Int2)
+	require.Equal(s.T(), 30, res.Limit)
+	require.Equal(s.T(), "Fizz", res.Str1)
+	require.Equal(s.T(), "Buzz", res.Str2)
+}
+
+func (s *Suite) Test_GetMostFrequentQuery_NoQueries() {
+	statsStore = StatsStore{stats: make(map[fizzbuzz.GetFizzBuzzRequest]int)}
+	_, err := s.testService.GetMostFrequentQuery(context.Background())
+	require.Error(s.T(), err)
+	require.IsType(s.T(), &fizzbuzz.TextMessage{}, err)
+	errMsg := err.(*fizzbuzz.TextMessage)
+	require.Equal(s.T(), 204, errMsg.Status)
+	require.Equal(s.T(), "nocontent", errMsg.Exception)
+}
+
 func TestSuite(t *testing.T) {
 	suite.Run(t, &Suite{})
 }

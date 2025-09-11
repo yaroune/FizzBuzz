@@ -13,9 +13,10 @@ import (
 
 // Fizzbuzz service
 type Service interface {
-	// GetFizzBuzz implements GetFizzBuzz.
+	// Returns the FizzBuzz sequence up to a given limit with custom strings for
+	// multiples of two integers
 	GetFizzBuzz(context.Context, *GetFizzBuzzRequest) (res []string, err error)
-	// GetMostFrequentQuery implements GetMostFrequentQuery.
+	// Returns the most frequent FizzBuzz query made so far
 	GetMostFrequentQuery(context.Context) (res *GetMostFrequentQueryResponse, err error)
 }
 

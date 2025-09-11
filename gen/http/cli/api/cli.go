@@ -170,8 +170,8 @@ Usage:
     %[1]s [globalflags] fizzbuzz COMMAND [flags]
 
 COMMAND:
-    get-fizz-buzz: GetFizzBuzz implements GetFizzBuzz.
-    get-most-frequent-query: GetMostFrequentQuery implements GetMostFrequentQuery.
+    get-fizz-buzz: Returns the FizzBuzz sequence up to a given limit with custom strings for multiples of two integers
+    get-most-frequent-query: Returns the most frequent FizzBuzz query made so far
 
 Additional help:
     %[1]s fizzbuzz COMMAND --help
@@ -180,7 +180,7 @@ Additional help:
 func fizzbuzzGetFizzBuzzUsage() {
 	fmt.Fprintf(os.Stderr, `%[1]s [flags] fizzbuzz get-fizz-buzz -int1 INT -int2 INT -limit INT -str1 STRING -str2 STRING
 
-GetFizzBuzz implements GetFizzBuzz.
+Returns the FizzBuzz sequence up to a given limit with custom strings for multiples of two integers
     -int1 INT: 
     -int2 INT: 
     -limit INT: 
@@ -195,7 +195,7 @@ Example:
 func fizzbuzzGetMostFrequentQueryUsage() {
 	fmt.Fprintf(os.Stderr, `%[1]s [flags] fizzbuzz get-most-frequent-query
 
-GetMostFrequentQuery implements GetMostFrequentQuery.
+Returns the most frequent FizzBuzz query made so far
 
 Example:
     %[1]s fizzbuzz get-most-frequent-query

@@ -13,6 +13,7 @@ var _ = Service("fizzbuzz", func() {
 	Error("forbidden", TextMessage, "Forbidden")
 	Error("nocontent", TextMessage, "No content")
 	Method("GetFizzBuzz", func() {
+		Description("Returns the FizzBuzz sequence up to a given limit with custom strings for multiples of two integers")
 		Payload(GetFizzBuzzRequest)
 		Result(GetFizzBuzzResponse)
 		HTTP(func() {
@@ -43,6 +44,7 @@ var _ = Service("fizzbuzz", func() {
 		})
 	})
 	Method("GetMostFrequentQuery", func() {
+		Description("Returns the most frequent FizzBuzz query made so far")
 		Result(GetMostFrequentQueryResponse)
 		HTTP(func() {
 			GET("/v1/stats")
@@ -57,6 +59,7 @@ var _ = Service("fizzbuzz", func() {
 })
 
 var GetFizzBuzzRequest = Type("GetFizzBuzzRequest", func() {
+	Description("FizzBuzz request payload")
 	Attribute("int1", Int, "First integer")
 	Attribute("int2", Int, "Second integer")
 	Attribute("limit", Int, "Limit")
@@ -77,6 +80,7 @@ var GetFizzBuzzRequest = Type("GetFizzBuzzRequest", func() {
 var GetFizzBuzzResponse = ArrayOf(String)
 
 var GetMostFrequentQueryResponse = Type("GetMostFrequentQueryResponse", func() {
+	Description("Most frequent FizzBuzz query response payload")
 	Attribute("int1", Int, "First integer")
 	Attribute("int2", Int, "Second integer")
 	Attribute("limit", Int, "Limit")

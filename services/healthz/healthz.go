@@ -9,12 +9,12 @@ import (
 type healthzSrvc struct {
 }
 
-// NewHealthz returns the healthz service implementation.
+// NewHealthz returns the healthz service implementation
 func NewHealthz() healthz.Service {
 	return &healthzSrvc{}
 }
 
-// Get implements healthz.
+// GetHealthz returns the health status of the service
 func (s *healthzSrvc) GetHealthz(context.Context) (res string, err error) {
 	res = "OK!"
 	return

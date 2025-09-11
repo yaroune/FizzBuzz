@@ -18,23 +18,26 @@ func NewFizzBuzz() fizzbuzz.Service {
 	return &fizzbuzzSrvc{}
 }
 
+// StatsStore stores the statistics of FizzBuzz queries
 type StatsStore struct {
 	mu    sync.Mutex
 	stats map[fizzbuzz.GetFizzBuzzRequest]int
 }
 
+// statsStore is a global variable to store the stats
 var statsStore = StatsStore{stats: make(map[fizzbuzz.GetFizzBuzzRequest]int)}
 
+// Increment increments the count for a given FizzBuzz query
 func (s *StatsStore) Increment(params fizzbuzz.GetFizzBuzzRequest) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.stats[params]++
 }
 
+// MostFrequentQuery returns the most frequent FizzBuzz query made so far
 func (s *StatsStore) MostFrequentQuery() (fizzbuzz.GetFizzBuzzRequest, int) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-
 	maxCount := 0
 	bestParams := fizzbuzz.GetFizzBuzzRequest{}
 	for p, c := range s.stats {
@@ -46,7 +49,7 @@ func (s *StatsStore) MostFrequentQuery() (fizzbuzz.GetFizzBuzzRequest, int) {
 	return bestParams, maxCount
 }
 
-// GetFizzBuzz implements fizzbuzz.
+// GetFizzBuzz returns the FizzBuzz sequence up to a given limit with custom strings for multiples of two integers
 func (s *fizzbuzzSrvc) GetFizzBuzz(ctx context.Context, p *fizzbuzz.GetFizzBuzzRequest) (res []string, err error) {
 	if p.Limit <= 0 || p.Int1 <= 0 || p.Int2 <= 0 {
 		return nil, &fizzbuzz.TextMessage{
@@ -78,7 +81,7 @@ func (s *fizzbuzzSrvc) GetFizzBuzz(ctx context.Context, p *fizzbuzz.GetFizzBuzzR
 	return
 }
 
-// GetMostFrequentQuery implements fizzbuzz.
+// GetMostFrequentQuery returns the most frequent FizzBuzz query made so far
 func (s *fizzbuzzSrvc) GetMostFrequentQuery(ctx context.Context) (res *fizzbuzz.GetMostFrequentQueryResponse, err error) {
 	mostFrequentQuery, count := statsStore.MostFrequentQuery()
 	if count == 0 {
