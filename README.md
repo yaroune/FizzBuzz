@@ -47,16 +47,30 @@ A simple HTTP API to generate the classic FizzBuzz sequence with Swagger/OpenAPI
 - Docker & Docker Compose (optional)
 
 ---
+Clone the project:
+
+```bash
+git clone https://github.com/yaroune/fizz-buzz.git
+cd fizz-buzz
+```
+
+---
 
 ### 🔹 Running Locally with Make
 
-1. Generate code from Goa design:
+1. Install dependencies:
+
+```bash
+go mod download
+```
+
+2. Generate code from Goa design:
 
 ```bash
 make gen
 ```
 
-2. Build & Run the API:
+3. Build & Run the API:
 
 ```bash
 make run
@@ -77,6 +91,8 @@ docker build -t fizzbuzz-api .
 ```bash
 docker run -d -p 8080:8080 -e SHOW_API_DOCS=true fizzbuzz-api  
 ```
+SHOW_API_DOCS=false in production environment
+
 ---
 
 ### 🔹 Using Docker Compose
@@ -132,10 +148,22 @@ http://localhost:8080/docs/
 curl http://localhost:8080/v1/healthz
 ```
 
+Response:
+
+```json
+"OK!"
+```
+
 - FizzBuzz endpoint
 
 ```bash
 curl http://localhost:8080/v1/fizzbuzz?limit=15&int1=3&int2=5&str1=Fizz&str2=Buzz
+```
+
+Response:
+
+```json
+["1","2","Fizz","4","Buzz","Fizz","7","8","Fizz","Buzz","11","Fizz","13","14","FizzBuzz"]
 ```
 
 - Stats endpoint
@@ -144,3 +172,15 @@ curl http://localhost:8080/v1/fizzbuzz?limit=15&int1=3&int2=5&str1=Fizz&str2=Buz
 curl http://localhost:8080/v1/stats
 ```
 
+Response:
+
+```json
+{
+    "int1": 3,
+    "int2": 5,
+    "limit": 15,
+    "str1": "Fizz",
+    "str2": "Buzz",
+    "count": 1
+}
+```
