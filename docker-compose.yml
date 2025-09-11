@@ -1,0 +1,9 @@
+version: "3.9"
+
+services:
+  fizzbuzz:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - SHOW_API_DOCS=true
