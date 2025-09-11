@@ -2,6 +2,17 @@
 
 A simple HTTP API to generate the classic FizzBuzz sequence with Swagger/OpenAPI support.
 
+## About Goa Design
+
+This project uses [Goa](https://goa.design/), a framework for building microservices in Go. Goa allows defining your API using a design-first approach with a Domain Specific Language (DSL), which automatically generates the service interface, HTTP transport, OpenAPI documentation, and client code.
+
+### How it works:
+
+1. **Design DSL**: The API endpoints, payloads, and data types are defined in the `design/` folder.
+2. **Code Generation**: Running `goa gen github.com/yaroune/fizz-buzz/design ` generates the Go service interfaces and HTTP transport code under the `gen/` folder.
+3. **Implementation**: The business logic is implemented in the `services/` folder.
+4. **HTTP Server**: The generated code wires the service logic with HTTP handlers, including OpenAPI documentation.
+
 ## 📝 Features
 
 - `/v1/healthz` endpoint for health checks.
