@@ -12,11 +12,23 @@ var _ = Service("fizzbuzz", func() {
 		Result(GetFizzBuzzResponse)
 		HTTP(func() {
 			GET("/v1/fizzbuzz")
-			Param("int1")
-			Param("int2")
-			Param("limit")
-			Param("str1")
-			Param("str2")
+			Params(func() {
+				Param("int1", Int, "First integer", func() {
+					Example(3)
+				})
+				Param("int2", Int, "Second integer", func() {
+					Example(5)
+				})
+				Param("limit", Int, "Limit", func() {
+					Example(100)
+				})
+				Param("str1", String, "First string", func() {
+					Example("Fizz")
+				})
+				Param("str2", String, "Second string", func() {
+					Example("Buzz")
+				})
+			})
 			Response(StatusOK)
 		})
 	})

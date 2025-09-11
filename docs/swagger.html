@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FIZZ BUZZ API</title>
+    <link rel="stylesheet" type="text/css" href="/swagger-ui.css">
+    <script src="/swagger-ui-bundle.js" charset="UTF-8"></script>
+</head>
+<body>
+<div id="swagger-ui"></div>
+<script>
+    // let options = JSON.parse('{{ .swagger_options }}')
+    const ui = SwaggerUIBundle({
+        url: "/openapi.json",
+        dom_id: '#swagger-ui',
+        deepLinking: true,
+        presets: [
+            SwaggerUIBundle.presets.apis,
+            SwaggerUIBundle.SwaggerUIStandalonePreset
+        ],
+        persistAuthorization: true,
+        docExpansion: 'none',
+    })
+</script>
+</body>
+</html>
