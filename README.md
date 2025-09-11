@@ -76,6 +76,12 @@ make gen
 make run
 ```
 
+4. Run the tests:
+
+```bash
+make test
+````
+
 ---
 
 ### 🔹 Using Docker
