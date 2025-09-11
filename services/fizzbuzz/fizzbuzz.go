@@ -8,6 +8,8 @@ import (
 	"github.com/yaroune/fizz-buzz/gen/fizzbuzz"
 )
 
+const MaxLimit = 10000
+
 type fizzbuzzSrvc struct {
 }
 
@@ -46,6 +48,20 @@ func (s *StatsStore) MostFrequentQuery() (fizzbuzz.GetFizzBuzzRequest, int) {
 
 // GetFizzBuzz implements fizzbuzz.
 func (s *fizzbuzzSrvc) GetFizzBuzz(ctx context.Context, p *fizzbuzz.GetFizzBuzzRequest) (res []string, err error) {
+	if p.Limit <= 0 || p.Int1 <= 0 || p.Int2 <= 0 {
+		return nil, &fizzbuzz.TextMessage{
+			Status:    400,
+			Message:   "parameters must be positive integers",
+			Exception: "badrequest",
+		}
+	}
+	if p.Limit > MaxLimit {
+		return nil, &fizzbuzz.TextMessage{
+			Status:    400,
+			Message:   "limit too large",
+			Exception: "badrequest",
+		}
+	}
 	for i := 1; i <= p.Limit; i++ {
 		switch {
 		case i%p.Int1 == 0 && i%p.Int2 == 0:
@@ -66,7 +82,11 @@ func (s *fizzbuzzSrvc) GetFizzBuzz(ctx context.Context, p *fizzbuzz.GetFizzBuzzR
 func (s *fizzbuzzSrvc) GetMostFrequentQuery(ctx context.Context) (res *fizzbuzz.GetMostFrequentQueryResponse, err error) {
 	mostFrequentQuery, count := statsStore.MostFrequentQuery()
 	if count == 0 {
-		return nil, fmt.Errorf("no queries made yet")
+		return nil, &fizzbuzz.TextMessage{
+			Status:    204,
+			Message:   "no queries made yet",
+			Exception: "nocontent",
+		}
 	}
 	return &fizzbuzz.GetMostFrequentQueryResponse{
 		Int1:  mostFrequentQuery.Int1,

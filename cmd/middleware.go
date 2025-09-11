@@ -44,9 +44,9 @@ func (rw *responseWriter) WriteHeader(code int) {
 }
 
 type TextMessage struct {
-	Status  int64  `json:"status"`
-	Message string `json:"message"`
-	ID      string `json:"id"`
+	Status    int64  `json:"status"`
+	Message   string `json:"message"`
+	Exception string `json:"exception"`
 }
 
 func Log(l *logrus.Logger, h http.Handler) http.Handler {
@@ -62,13 +62,12 @@ func Log(l *logrus.Logger, h http.Handler) http.Handler {
 			"bytes":   rw.body.Len(),
 			"latency": time.Since(started).String(),
 		}
-		if rw.statusCode >= 300 {
+		if rw.statusCode != http.StatusOK && rw.statusCode != http.StatusCreated {
 			var textMessage TextMessage
 			err := json.Unmarshal(rw.body.Bytes(), &textMessage)
 			if err != nil {
 				l.Error(err)
 			}
-			fields["id"] = textMessage.ID
 			l.WithFields(fields).Error(textMessage.Message)
 			return
 		}

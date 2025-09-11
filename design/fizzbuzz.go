@@ -6,7 +6,12 @@ import (
 
 // Service describes a service
 var _ = Service("fizzbuzz", func() {
-	Description("Health service")
+	Description("Fizzbuzz service")
+	Error("badrequest", TextMessage, "Bad Request")
+	Error("internalservererror", TextMessage, "Internal Server Error")
+	Error("notfound", TextMessage, "Not Found")
+	Error("forbidden", TextMessage, "Forbidden")
+	Error("nocontent", TextMessage, "No content")
 	Method("GetFizzBuzz", func() {
 		Payload(GetFizzBuzzRequest)
 		Result(GetFizzBuzzResponse)
@@ -30,6 +35,11 @@ var _ = Service("fizzbuzz", func() {
 				})
 			})
 			Response(StatusOK)
+			Response("badrequest", StatusBadRequest)
+			Response("internalservererror", StatusInternalServerError)
+			Response("notfound", StatusNotFound)
+			Response("forbidden", StatusForbidden)
+			Response("nocontent", StatusNoContent)
 		})
 	})
 	Method("GetMostFrequentQuery", func() {
@@ -37,6 +47,11 @@ var _ = Service("fizzbuzz", func() {
 		HTTP(func() {
 			GET("/v1/stats")
 			Response(StatusOK)
+			Response("badrequest", StatusBadRequest)
+			Response("internalservererror", StatusInternalServerError)
+			Response("notfound", StatusNotFound)
+			Response("forbidden", StatusForbidden)
+			Response("nocontent", StatusNoContent)
 		})
 	})
 })

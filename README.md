@@ -7,7 +7,7 @@ A simple HTTP API to generate the classic FizzBuzz sequence with Swagger/OpenAPI
 - `/v1/healthz` endpoint for health checks.
 - `/v1/fizzbuzz` endpoint to generate FizzBuzz sequences with customizable parameters.
 - `/v1/stats` endpoint to retrieve the most frequent request.
-- API documentation available in development environment at `/redoc` and `/docs` available in development environment.
+- API documentation available in development environment at `/redoc` and `/docs`.
 - Dockerized for easy deployment.
 
 ---
@@ -24,7 +24,10 @@ A simple HTTP API to generate the classic FizzBuzz sequence with Swagger/OpenAPI
 
 ### 🔹 Running Locally with Make
 
-1. Run the API:
+1. Generate code from Goa design:
+
+
+2. Build & Run the API:
 
 ```bash
 make run

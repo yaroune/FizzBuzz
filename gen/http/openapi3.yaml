@@ -1,0 +1,335 @@
+openapi: 3.0.3
+info:
+    title: Fizz-Buzz API
+    description: API that handle Fizz-Buzz application resources
+    version: "1.0"
+servers:
+    - url: http://localhost:8080
+      description: api hosts the API Service.
+paths:
+    /v1/fizzbuzz:
+        get:
+            tags:
+                - fizzbuzz
+            summary: GetFizzBuzz fizzbuzz
+            operationId: fizzbuzz#GetFizzBuzz
+            parameters:
+                - name: int1
+                  in: query
+                  description: First integer
+                  allowEmptyValue: true
+                  required: true
+                  schema:
+                    type: integer
+                    description: First integer
+                    example: 3
+                    format: int64
+                  example: 3
+                - name: int2
+                  in: query
+                  description: Second integer
+                  allowEmptyValue: true
+                  required: true
+                  schema:
+                    type: integer
+                    description: Second integer
+                    example: 5
+                    format: int64
+                  example: 5
+                - name: limit
+                  in: query
+                  description: Limit
+                  allowEmptyValue: true
+                  required: true
+                  schema:
+                    type: integer
+                    description: Limit
+                    example: 100
+                    format: int64
+                  example: 100
+                - name: str1
+                  in: query
+                  description: First string
+                  allowEmptyValue: true
+                  required: true
+                  schema:
+                    type: string
+                    description: First string
+                    example: Fizz
+                  example: Fizz
+                - name: str2
+                  in: query
+                  description: Second string
+                  allowEmptyValue: true
+                  required: true
+                  schema:
+                    type: string
+                    description: Second string
+                    example: Buzz
+                  example: Buzz
+            responses:
+                "200":
+                    description: OK response.
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    type: string
+                                    example: Explicabo ipsa ad eum.
+                                example:
+                                    - Praesentium doloribus asperiores illo.
+                                    - Qui nisi pariatur odio voluptas pariatur omnis.
+                            example:
+                                - Rerum eveniet quaerat.
+                                - Aut atque incidunt omnis accusantium asperiores accusantium.
+                "204":
+                    description: 'nocontent: No content'
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/TextMessage'
+                            example:
+                                exception: Unde eligendi veritatis sunt ipsum est sunt.
+                                message: Aut velit sunt perspiciatis a.
+                                status: 9024612013800257555
+                "400":
+                    description: 'badrequest: Bad Request'
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/TextMessage'
+                            example:
+                                exception: Aut tenetur consequatur nisi quasi at.
+                                message: Nihil quia sit.
+                                status: 6006604938798113004
+                "403":
+                    description: 'forbidden: Forbidden'
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/TextMessage'
+                            example:
+                                exception: Maiores libero consequatur eos.
+                                message: Optio voluptatem aut esse commodi distinctio quam.
+                                status: 6728816306248466929
+                "404":
+                    description: 'notfound: Not Found'
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/TextMessage'
+                            example:
+                                exception: Neque modi dolores autem dolor.
+                                message: Qui autem rerum temporibus non.
+                                status: 4812947702300752328
+                "500":
+                    description: 'internalservererror: Internal Server Error'
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/TextMessage'
+                            example:
+                                exception: Quasi quis.
+                                message: Consequatur id eos cumque nostrum aut.
+                                status: 8866632618496902253
+    /v1/healthz:
+        get:
+            tags:
+                - healthz
+            summary: GetHealthz healthz
+            operationId: healthz#GetHealthz
+            responses:
+                "200":
+                    description: OK response.
+                    content:
+                        application/json:
+                            schema:
+                                type: string
+                                example: Nihil velit qui voluptate quas error debitis.
+                            example: Et laudantium et vero praesentium necessitatibus.
+    /v1/stats:
+        get:
+            tags:
+                - fizzbuzz
+            summary: GetMostFrequentQuery fizzbuzz
+            operationId: fizzbuzz#GetMostFrequentQuery
+            responses:
+                "200":
+                    description: OK response.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetMostFrequentQueryResponse'
+                            example:
+                                count: 10
+                                int1: 3
+                                int2: 5
+                                limit: 100
+                                str1: Fizz
+                                str2: Buzz
+                "204":
+                    description: 'nocontent: No content'
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/TextMessage'
+                            example:
+                                exception: Nisi hic esse doloribus deserunt id non.
+                                message: Facere laborum.
+                                status: 5433772650703446320
+                "400":
+                    description: 'badrequest: Bad Request'
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/TextMessage'
+                            example:
+                                exception: Assumenda occaecati in aut quidem nam officia.
+                                message: Repudiandae iste.
+                                status: 2163959525607605013
+                "403":
+                    description: 'forbidden: Forbidden'
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/TextMessage'
+                            example:
+                                exception: Rerum odit delectus reiciendis quas.
+                                message: Accusamus temporibus aspernatur aut praesentium.
+                                status: 5109414721177961430
+                "404":
+                    description: 'notfound: Not Found'
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/TextMessage'
+                            example:
+                                exception: Praesentium itaque doloribus aut et.
+                                message: Consequatur veritatis occaecati eveniet et.
+                                status: 8442831996438642215
+                "500":
+                    description: 'internalservererror: Internal Server Error'
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/TextMessage'
+                            example:
+                                exception: Ea voluptatem optio consequatur minima a.
+                                message: Quam dolores expedita accusantium iste in.
+                                status: 17554938823038902
+components:
+    schemas:
+        GetFizzBuzzRequest:
+            type: object
+            properties:
+                int1:
+                    type: integer
+                    description: First integer
+                    example: 1201573351136586738
+                    format: int64
+                int2:
+                    type: integer
+                    description: Second integer
+                    example: 7950002075498748478
+                    format: int64
+                limit:
+                    type: integer
+                    description: Limit
+                    example: 7406841320866899134
+                    format: int64
+                str1:
+                    type: string
+                    description: First string
+                    example: Repellat veritatis earum qui sed.
+                str2:
+                    type: string
+                    description: Second string
+                    example: Architecto eligendi laborum consequatur qui omnis.
+            example:
+                int1: 3
+                int2: 5
+                limit: 100
+                str1: Fizz
+                str2: Buzz
+            required:
+                - int1
+                - int2
+                - limit
+                - str1
+                - str2
+        GetMostFrequentQueryResponse:
+            type: object
+            properties:
+                count:
+                    type: integer
+                    description: Number of times this query was made
+                    example: 743107737609782304
+                    format: int64
+                int1:
+                    type: integer
+                    description: First integer
+                    example: 3476904023768959026
+                    format: int64
+                int2:
+                    type: integer
+                    description: Second integer
+                    example: 3968733411067239628
+                    format: int64
+                limit:
+                    type: integer
+                    description: Limit
+                    example: 1918163231573717626
+                    format: int64
+                str1:
+                    type: string
+                    description: First string
+                    example: Molestias consectetur dicta iusto natus.
+                str2:
+                    type: string
+                    description: Second string
+                    example: Ex natus suscipit harum est ex.
+            example:
+                count: 10
+                int1: 3
+                int2: 5
+                limit: 100
+                str1: Fizz
+                str2: Buzz
+            required:
+                - int1
+                - int2
+                - limit
+                - str1
+                - str2
+                - count
+        TextMessage:
+            type: object
+            properties:
+                exception:
+                    type: string
+                    description: Name of the error
+                    example: Nulla id voluptatem ipsam accusamus nemo.
+                message:
+                    type: string
+                    description: message
+                    example: Deserunt eligendi ducimus rerum.
+                status:
+                    type: integer
+                    description: message status
+                    example: 1907209455255713104
+                    format: int64
+            description: returns details about the current error.
+            example:
+                exception: Optio quisquam culpa est.
+                message: Beatae velit.
+                status: 7648974194732318994
+            required:
+                - status
+                - message
+                - exception
+tags:
+    - name: fizzbuzz
+      description: Fizzbuzz service
+    - name: healthz
+      description: Health service
