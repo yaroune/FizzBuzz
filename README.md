@@ -106,9 +106,8 @@ docker build -t fizzbuzz-api .
 2. Run the API:
 
 ```bash
-docker run -d -p 8080:8080 -e SHOW_API_DOCS=true fizzbuzz-api  
+docker run -d -p 8080:8080 -e APP_ENV=development fizzbuzz-api  
 ```
-SHOW_API_DOCS=false in production environment
 
 ---
 
@@ -144,7 +143,7 @@ Stats: http://localhost:8080/v1/stats
 
 Health check: http://localhost:8080/v1/healthz
 
-Swagger (if SHOW_API_DOCS=true): http://localhost:8080/docs/ and http://localhost:8080/redoc
+Swagger (if APP_ENV=development): http://localhost:8080/docs/ and http://localhost:8080/redoc
 
 ---
 ### 🔹 Swagger UI
@@ -201,3 +200,44 @@ Response:
     "count": 1
 }
 ```
+
+---
+
+### 🔒 TLS Support
+
+The API supports HTTPS in production using TLS certificates.
+
+1. Generate self-signed certificates (dev only)
+
+```bash
+mkdir certs
+openssl req -x509 -newkey rsa:4096 \
+  -keyout certs/server.key \
+  -out certs/server.crt \
+  -days 365 -nodes \
+  -subj "/CN=localhost"
+```
+
+2. Environment Variables
+
+```bash
+export APP_ENV=production
+export TLS_CERT_PATH=./certs/server.crt
+export TLS_KEY_PATH=./certs/server.key
+```
+
+3. Run with Docker \
+```bash
+docker build -t fizzbuzz-api .     
+````
+```bash
+  docker run -d -p 8443:8443 \                                  
+  -e APP_ENV=production \
+  -e TLS_CERT_PATH=/certs/server.crt \
+  -e TLS_KEY_PATH=/certs/server.key \
+  -v $(pwd)/certs:/certs:ro \
+  fizzbuzz-api
+```
+4. Run with Docker Compose\
+To enable TLS in Docker Compose, you must modify the service to expose port 8443 and mount the certs:
+

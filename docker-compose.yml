@@ -6,4 +6,8 @@ services:
     ports:
       - "8080:8080"
     environment:
-      - SHOW_API_DOCS=true
+      - APP_ENV=development
+      - TLS_CERT_PATH=/certs/server.crt # Path to the TLS certificate in prodction environment
+      - TLS_KEY_PATH=/certs/server.key # Path to the TLS key in production environment
+    volumes:
+      - ./certs:/certs:ro # Mount the certs directory as read-only

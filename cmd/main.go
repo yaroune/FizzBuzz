@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"os"
 
@@ -41,7 +42,9 @@ func main() {
 	responseEncoder := goahttp.ResponseEncoder
 	healthzHandler := healthzSvr.New(healthzEndpoints, mux, requestDecoder, responseEncoder, nil, nil)
 	fizzbuzzHandler := fizzbuzzSvr.New(fizzbuzzEndpoints, mux, requestDecoder, responseEncoder, nil, nil)
-	if os.Getenv("SHOW_API_DOCS") == "true" {
+	fmt.Println("APP_ENV:", os.Getenv("APP_ENV"))
+	if os.Getenv("APP_ENV") == "development" {
+		fmt.Println("APP_ENV:", os.Getenv("APP_ENV"))
 		eh := func(ctx context.Context, w http.ResponseWriter, err error) {}
 		openapiServer := openapiSvr.New(nil, mux, requestDecoder, responseEncoder, eh, nil, nil, nil, nil, nil, nil)
 		openapiServer.Mount(mux)
@@ -54,8 +57,17 @@ func main() {
 
 	var handler http.Handler = mux
 	handler = Log(logger, mux)
+	// Configure the server
+	// Get the port from the environment or default to 8080
+	port := os.Getenv("APP_PORT")
+	if port == "" {
+		if os.Getenv("APP_ENV") == "production" {
+			port = "8443" // HTTPS
+		} else {
+			port = "8080" // HTTP
+		}
+	}
 	// Create a new HTTP server
-	port := "8080"
 	server := &http.Server{Addr: ":" + port, Handler: handler}
 
 	// Log the supported routes
@@ -66,9 +78,19 @@ func main() {
 		logger.Infof("%q mounted on %s %s", mount.Method, mount.Verb, mount.Pattern)
 	}
 
-	// Start the server (this will block the execution)
-	logger.Infof("Starting fizz-buzz service on :%s", port)
-	if err := server.ListenAndServe(); err != nil {
-		logger.Fatal(err)
+	if os.Getenv("APP_ENV") == "production" {
+		certFile := os.Getenv("TLS_CERT_PATH")
+		keyFile := os.Getenv("TLS_KEY_PATH")
+		logger.Infof("Starting fizz-buzz service on :%s with TLS", port)
+		// Start the server (this will block the execution)
+		if err := server.ListenAndServeTLS(certFile, keyFile); err != nil {
+			logger.Fatal(err)
+		}
+	} else {
+		// Start the server (this will block the execution)
+		logger.Infof("Starting fizz-buzz service on :%s", port)
+		if err := server.ListenAndServe(); err != nil {
+			logger.Fatal(err)
+		}
 	}
 }
